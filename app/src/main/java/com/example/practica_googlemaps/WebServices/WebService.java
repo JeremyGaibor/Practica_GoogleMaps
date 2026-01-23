@@ -3,6 +3,7 @@ package com.example.practica_googlemaps.WebServices;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.SecureRandom;
 import java.security.cert.X509Certificate;
@@ -100,7 +101,8 @@ public class WebService extends AsyncTask<String, Long, String> {
             HttpsURLConnection.setDefaultHostnameVerifier((hostname, session) -> true);
 
             URL url = new URL(this.url);
-            HttpsURLConnection conn = (HttpsURLConnection) url.openConnection();
+            HttpURLConnection conn =
+                    (HttpURLConnection) url.openConnection();
             conn.setReadTimeout(10000);
             conn.setConnectTimeout(15000);
             conn.setRequestMethod(params[0]);
